@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coin Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --album: #1d3654;
+    --panel: #26466b;
+    --panel-hover: #2d5280;
+    --ink: #eef1f5;
+    --muted: #a9b8cc;
+    --gold-1: #f2d57a; --gold-2: #c8963a; --gold-3: #8a6320;
+    --silver-1: #f1f3f5; --silver-2: #b4bac2; --silver-3: #747c87;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--album);
+    color: var(--ink);
+    font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  header { max-width: 1100px; margin: 0 auto; padding: 56px 24px 24px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 700; letter-spacing: .01em; }
+  header p { margin: 8px 0 0; color: var(--muted); }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 16px 24px 64px; }
+  .grid {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 20px;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  }
+  .card {
+    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    padding: 32px 20px 28px;
+    background: var(--panel);
+    border-radius: 14px;
+    color: inherit; text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .card:hover { background: var(--panel-hover); transform: translateY(-3px); }
+  .card:focus-visible { outline: 3px solid var(--gold-1); outline-offset: 3px; }
+  .card h2 { margin: 0; font-size: 1.15rem; font-weight: 700; text-align: center; }
+
+  /* the coin */
+  .coin {
+    width: 132px; aspect-ratio: 1; border-radius: 50%;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 2rem; letter-spacing: .02em;
+    position: relative;
+    box-shadow: 0 6px 14px rgba(0,0,0,.35), inset 0 0 0 4px rgba(0,0,0,.12);
+  }
+  .coin::before { /* inner rim */
+    content: ""; position: absolute; inset: 11px; border-radius: 50%;
+    border: 2px solid rgba(0,0,0,.18);
+  }
+  .coin.gold   { background: radial-gradient(circle at 32% 28%, var(--gold-1), var(--gold-2) 62%, var(--gold-3)); color: #5a3f0e; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+  .coin.silver { background: radial-gradient(circle at 32% 28%, var(--silver-1), var(--silver-2) 62%, var(--silver-3)); color: #3d434b; text-shadow: 0 1px 0 rgba(255,255,255,.5); }
+
+  .coin-img {
+    width: 132px; aspect-ratio: 1; border-radius: 50%; object-fit: cover; display: block;
+    box-shadow: 0 6px 14px rgba(0,0,0,.35);
+  }
+
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Coin Collection</h1>
+  <p>Pick a collection to see its coins.</p>
+</header>
+<main>
+  <ul class="grid">
+    <li><a class="card" href="presidential-dollars.html">
+      <img class="coin-img" src="image/presidential_dollar_coin_reverse_small.webp" alt="">
+      <h2>Presidential Dollars</h2>
+    </a></li>
+    <li><a class="card" href="sacagawea-dollars.html">
+      <img class="coin-img" src="image/sacagawea_dollar_obverse.webp" alt="">
+      <h2>Sacagawea Dollars</h2>
+    </a></li>
+    <li><a class="card" href="innovation-dollars.html">
+      <img class="coin-img" src="image/innovation_dollar_reverse_small.webp" alt="">
+      <h2>Innovation Dollars</h2>
+    </a></li>
+    <li><a class="card" href="state-quarters.html">
+      <img class="coin-img" src="image/quarter_2006_small.webp" alt="">
+      <h2>State Quarters</h2>
+    </a></li>
+    <li><a class="card" href="national-parks-quarters.html">
+      <div class="coin silver" aria-hidden="true">25¢</div>
+      <h2>National Parks Quarters</h2>
+    </a></li>
+    <li><a class="card" href="american-women-quarters.html">
+      <div class="coin silver" aria-hidden="true">25¢</div>
+      <h2>American Women Quarters</h2>
+    </a></li>
+  </ul>
+</main>
+
+</body>
+</html>
