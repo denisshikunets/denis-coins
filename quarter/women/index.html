@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Women Quarters</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --album: #1d3654;
+    --panel: #26466b;
+    --panel-alt: #2a4c75;
+    --line: #3b5f8c;
+    --ink: #eef1f5;
+    --muted: #a9b8cc;
+    --gold-1: #f2d57a; --gold-2: #c8963a; --gold-3: #8a6320;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--album); color: var(--ink);
+    font-family: "Libre Baskerville", Georgia, "Times New Roman", serif;
+    line-height: 1.6; min-height: 100vh;
+  }
+  header, main { max-width: 1100px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+  header { padding-top: 40px; padding-bottom: 16px; }
+  .back { color: var(--muted); text-decoration: none; font-size: .9rem; }
+  .back:hover { color: var(--ink); text-decoration: underline; }
+  h1 { margin: 12px 0 0; font-size: clamp(2rem, 5vw, 3rem); }
+  main { padding-top: 16px; padding-bottom: 64px; }
+
+  .head, .row {
+    display: grid; grid-template-columns: 220px 140px 1fr; align-items: center;
+  }
+  .head {
+    padding: 12px 20px; color: var(--muted); font-size: .8rem;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+  .row { padding: 14px 20px; background: var(--panel); border-top: 1px solid var(--line); }
+  .row:nth-child(even) { background: var(--panel-alt); }
+  .row:first-of-type { border-top: 0; border-radius: 12px 12px 0 0; }
+  .row:last-child { border-radius: 0 0 12px 12px; }
+  .list { border-radius: 12px; overflow: hidden; }
+
+  .name .year { font-weight: 700; font-size: 1.1rem; color: var(--gold-1); }
+  .name .theme { display: block; margin-top: 2px; }
+  .desc { color: #dbe3ee; font-size: .92rem; }
+
+  .pic { display: block; width: 108px; aspect-ratio: 1; border-radius: 50%; }
+  .pic img {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block;
+    box-shadow: 0 4px 10px rgba(0,0,0,.35); transition: transform .2s;
+  }
+  .pic:hover img { transform: scale(1.05); }
+  .pic:focus-visible { outline: 3px solid var(--gold-1); outline-offset: 3px; }
+  .pic.missing {
+    display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; color: #5a3f0e;
+    background: radial-gradient(circle at 32% 28%, var(--gold-1), var(--gold-2) 62%, var(--gold-3));
+    box-shadow: 0 4px 10px rgba(0,0,0,.35);
+  }
+
+  @media (max-width: 720px) {
+    .head { display: none; }
+    .row { grid-template-columns: 96px 1fr; column-gap: 16px; row-gap: 8px; }
+    .pic { width: 88px; grid-column: 1; grid-row: 1; }
+    .name { grid-column: 2; grid-row: 1; }
+    .desc { grid-column: 1 / -1; grid-row: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .pic img { transition: none; } .pic:hover img { transform: none; } }
+  .pic.missing { color: #3d434b; background: radial-gradient(circle at 32% 28%, #f1f3f5, #b4bac2 62%, #747c87); }
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../../index.html">&larr; Coin Collection</a>
+  <h1>American Women Quarters</h1>
+</header>
+<main>
+  <div class="head"><div>Year &amp; Woman</div><div>Design</div><div>Description</div></div>
+  <div class="list" id="list"></div>
+</main>
+
+<script src="data/american-women-quarters.js"></script>
+<script>
+  // Images: image/american-women-quarters/<key>_small.webp (shown) and <key>_large.webp (opens on click).
+  var IMG_DIR = "image/";
+  var ext = ".webp";
+
+
+  var list = document.getElementById("list");
+
+  window.COINS.forEach(function (c) {
+    var row = document.createElement("div");
+    row.className = "row";
+
+    var name = document.createElement("div");
+    name.className = "name";
+    name.innerHTML = '<span class="year"></span><span class="theme"></span>';
+    name.querySelector(".year").textContent = c.year;
+    name.querySelector(".theme").textContent = c.theme;
+
+    var pic = document.createElement("a");
+    pic.className = "pic";
+    pic.href = IMG_DIR + c.key + "_large" + ext;
+    pic.target = "_blank";
+    pic.rel = "noopener";
+    pic.setAttribute("aria-label", c.year + " " + c.theme + " (larger image)");
+
+    var img = document.createElement("img");
+    img.src = IMG_DIR + c.key + "_small" + ext;
+    img.alt = "";
+    img.loading = "lazy";
+    img.onerror = function () {          // no image yet: show a gold placeholder coin
+      pic.className = "pic missing";
+      pic.textContent = "25¢";
+    };
+    pic.appendChild(img);
+
+    var desc = document.createElement("div");
+    desc.className = "desc";
+    desc.textContent = c.desc;
+
+    row.appendChild(name);
+    row.appendChild(pic);
+    row.appendChild(desc);
+    list.appendChild(row);
+  });
+</script>
+</body>
+</html>
